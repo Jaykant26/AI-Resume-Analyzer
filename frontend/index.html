@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h2>AI Resume Analyzer</h2>
+            <p>Smart Career Assistant</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <h1>Analyze Your Resume with AI</h1>
+            <p>
+                Upload your resume and compare your skills
+                with a job description.
+            </p>
+        </section>
+
+        <section class="analyzer-card">
+
+            <h2>Resume Analysis</h2>
+
+            <form id="resumeForm">
+
+                <div class="form-group">
+                    <label for="resumeFile">Upload Resume (PDF)</label>
+                    <input
+                        type="file"
+                        id="resumeFile"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="jobDescription">Job Description</label>
+                    <textarea
+                        id="jobDescription"
+                        placeholder="Paste the job description here..."
+                        rows="8"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" id="analyzeBtn">
+                    Analyze Resume
+                </button>
+
+            </form>
+
+            <div id="loading" class="loading hidden">
+                Analyzing your resume... Please wait.
+            </div>
+
+            <div id="errorMessage" class="error-message hidden"></div>
+
+        </section>
+
+        <section id="results" class="results hidden">
+            <!-- Analysis results will appear here -->
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>AI Resume Analyzer | Built with FastAPI and Gemini AI</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,648 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ==============================
+   Global Styles
+============================== */
+
+:root {
+    --bg: #0b1120;
+    --surface: #111a2e;
+    --surface-light: #172239;
+    --surface-hover: #1c2942;
+    --border: #263550;
+    --text: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --muted: #94a3b8;
+    --primary: #8b5cf6;
+    --primary-light: #a78bfa;
+    --blue: #60a5fa;
+    --success: #34d399;
+    --danger: #fb7185;
+    --radius: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1120px;
+    margin: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==============================
+   Header
+============================== */
+
+.header {
+    background: rgba(17, 26, 46, 0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 19px 0;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.header h2 {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    background: linear-gradient(90deg, #c4b5fd, #60a5fa);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.3px;
+}
+
+/* ==============================
+   Hero Section
+============================== */
+
+.hero {
+    text-align: center;
+    padding: 65px 15px 42px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    background: linear-gradient(90deg, #ffffff, #c4b5fd);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 620px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* ==============================
+   Main Cards
+============================== */
+
+.analyzer-card,
+.results {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    border-radius: var(--radius);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.analyzer-card h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 27px;
+    letter-spacing: -0.4px;
+}
+
+.results {
+    margin-top: 35px;
+}
+
+.results h2 {
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+/* ==============================
+   Form
+============================== */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+input[type="file"],
+textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #0c1527;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="file"] {
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    background: #302451;
+    color: #ddd6fe;
+    border: 1px solid #514078;
+    padding: 9px 14px;
+    border-radius: 7px;
+    margin-right: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+textarea {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+textarea::placeholder {
+    color: #64748b;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+/* ==============================
+   Buttons
+============================== */
+
+button {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #7c3aed, #6366f1);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 3px;
+}
+
+/* Smaller buttons inside result cards */
+
+.result-card button {
+    width: auto;
+    max-width: 100%;
+    margin-top: 12px;
+    padding: 10px 16px;
+    font-size: 12px;
+    background: #302451;
+    border: 1px solid #514078;
+    border-radius: 8px;
+}
+
+.result-card button:hover:not(:disabled) {
+    background: #493477;
+}
+
+/* ==============================
+   Loading and Errors
+============================== */
+
+.loading {
+    margin-top: 22px;
+    padding: 15px;
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 9px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.error-message {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: rgba(244, 63, 94, 0.09);
+    color: #fda4af;
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+/* ==============================
+   Results Header
+============================== */
+
+.results-header {
+    margin-bottom: 25px;
+}
+
+.results-header h2 {
+    margin-bottom: 5px;
+}
+
+.results-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ==============================
+   Dashboard Layout
+============================== */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.result-card {
+    min-width: 0;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.dashboard-grid .result-card {
+    margin-bottom: 0;
+}
+
+.result-card h3 {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.result-card h4 {
+    margin-top: 18px;
+    margin-bottom: 8px;
+    color: var(--primary-light);
+    font-size: 14px;
+}
+
+.result-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.result-card .overview-item {
+    margin: 12px 0;
+}
+
+/* ==============================
+   Compatibility Score
+============================== */
+
+.score {
+    background: linear-gradient(135deg, #302451, #1c315c);
+    border: 1px solid #5941a8;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.score h3 {
+    color: #ddd6fe;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.score p {
+    font-size: 42px;
+    font-weight: 800;
+    color: white;
+}
+
+/* Circular score */
+
+.score-circle {
+    width: 145px;
+    height: 145px;
+    margin: 20px auto;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--surface-hover);
+}
+
+.score-inner {
+    text-align: center;
+}
+
+.score-inner strong {
+    display: block;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.score-inner span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ==============================
+   ATS Dashboard
+============================== */
+
+.ats-card {
+    margin-top: 20px;
+}
+
+.ats-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0;
+    gap: 5px;
+}
+
+.ats-score strong {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--primary-light);
+}
+
+.ats-score span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.ats-progress {
+    height: 9px;
+    background: #283550;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.ats-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.overview-item {
+    padding: 12px 14px;
+    background: #111a2e;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* ==============================
+   Lists
+============================== */
+
+.result-list,
+.result-section ul {
+    padding-left: 21px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.result-list li,
+.result-section li {
+    margin-bottom: 8px;
+}
+
+.result-section {
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.result-section h3 {
+    color: var(--primary-light);
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+/* ==============================
+   Skill Badges
+============================== */
+
+.skill-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: #111a2e;
+    color: var(--text-secondary);
+}
+
+.skill-badge.matching {
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.09);
+    border-color: rgba(16, 185, 129, 0.25);
+}
+
+.skill-badge.missing {
+    color: #fda4af;
+    background: rgba(244, 63, 94, 0.08);
+    border-color: rgba(244, 63, 94, 0.25);
+}
+
+/* ==============================
+   Report Note
+============================== */
+
+.report-note {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #111a2e;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ==============================
+   Footer
+============================== */
+
+.footer {
+    text-align: center;
+    padding: 30px 10px;
+    margin-top: 40px;
+    border-top: 1px solid var(--border);
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 768px) {
+    .container {
+        width: 92%;
+    }
+
+    .hero {
+        padding: 48px 10px 32px;
+    }
+
+    .analyzer-card,
+    .results {
+        padding: 24px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 16px 0;
+    }
+
+    .header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+    }
+
+    .header h2 {
+        font-size: 19px;
+    }
+
+    .hero {
+        padding: 42px 8px 28px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+        letter-spacing: -0.8px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .analyzer-card,
+    .results {
+        padding: 19px;
+        border-radius: 11px;
+    }
+
+    .analyzer-card h2 {
+        font-size: 19px;
+    }
+
+    .result-card,
+    .result-section {
+        padding: 17px;
+    }
+
+    .score p,
+    .ats-score strong {
+        font-size: 35px;
+    }
+
+    .score-circle {
+        width: 125px;
+        height: 125px;
+    }
+
+    .score-inner strong {
+        font-size: 26px;
+    }
+
+    .footer {
+        margin-top: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+.unavailable-card {
+    border-color: rgba(251, 191, 36, 0.25);
+    background: rgba(251, 191, 36, 0.04);
+}
+
+.unavailable-card h3 {
+    color: #fbbf24;
+}
+
+.unavailable-card p,
+.empty-result {
+    color: #94a3b8;
+    font-size: 13px;
+}
